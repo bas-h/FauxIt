@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FauxIt Test Form</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+
+    h1 {
+      color: #333;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #4CAF50;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .instructions {
+      background: #e3f2fd;
+      padding: 15px;
+      border-radius: 4px;
+      margin-bottom: 20px;
+      border-left: 4px solid #2196F3;
+    }
+
+    .instructions h3 {
+      margin-top: 0;
+      color: #1976D2;
+    }
+
+    .instructions ol {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>FauxIt Test Form</h1>
+  <p class="subtitle">Test the FauxIt extension by right-clicking on any field below</p>
+
+  <div class="instructions">
+    <h3>How to Test:</h3>
+    <ol>
+      <li>Right-click on any input field below</li>
+      <li>Select "Populate with FauxIt" from the context menu</li>
+      <li>Watch the AI generate realistic fake data!</li>
+    </ol>
+  </div>
+
+  <form id="testForm">
+    <div class="form-group">
+      <label for="firstName">First Name</label>
+      <input type="text" id="firstName" name="firstName" placeholder="Enter your first name">
+    </div>
+
+    <div class="form-group">
+      <label for="lastName">Last Name</label>
+      <input type="text" id="lastName" name="lastName" placeholder="Enter your last name">
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="your.email@example.com">
+    </div>
+
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+    </div>
+
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="Choose a username">
+    </div>
+
+    <div class="form-group">
+      <label for="website">Website URL</label>
+      <input type="url" id="website" name="website" placeholder="https://example.com">
+    </div>
+
+    <div class="form-group">
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" name="dob">
+    </div>
+
+    <div class="form-group">
+      <label for="age">Age</label>
+      <input type="number" id="age" name="age" min="18" max="100" placeholder="Enter your age">
+    </div>
+
+    <div class="form-group">
+      <label for="streetAddress">Street Address</label>
+      <input type="text" id="streetAddress" name="streetAddress" placeholder="123 Main Street">
+    </div>
+
+    <div class="form-group">
+      <label for="city">City</label>
+      <input type="text" id="city" name="city" placeholder="San Francisco">
+    </div>
+
+    <div class="form-group">
+      <label for="state">State</label>
+      <input type="text" id="state" name="state" placeholder="California">
+    </div>
+
+    <div class="form-group">
+      <label for="zipCode">Zip Code</label>
+      <input type="text" id="zipCode" name="zipCode" placeholder="94103" maxlength="5">
+    </div>
+
+    <div class="form-group">
+      <label for="company">Company Name</label>
+      <input type="text" id="company" name="company" placeholder="Acme Corporation">
+    </div>
+
+    <div class="form-group">
+      <label for="jobTitle">Job Title</label>
+      <input type="text" id="jobTitle" name="jobTitle" placeholder="Software Engineer">
+    </div>
+
+    <div class="form-group">
+      <label for="country">Country</label>
+      <select id="country" name="country">
+        <option value="">Select a country</option>
+        <option value="us">United States</option>
+        <option value="ca">Canada</option>
+        <option value="uk">United Kingdom</option>
+        <option value="au">Australia</option>
+        <option value="de">Germany</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="bio">Bio</label>
+      <textarea id="bio" name="bio" placeholder="Tell us about yourself..." maxlength="500"></textarea>
+    </div>
+
+    <button type="submit">Submit Form</button>
+  </form>
+
+  <script>
+    // Log form values when submitted (for testing)
+    document.getElementById('testForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      console.log('Form submitted with values:');
+      const formData = new FormData(this);
+      for (let [key, value] of formData.entries()) {
+        console.log(`${key}: ${value}`);
+      }
+
+      alert('Form submitted! Check the console for values.');
+    });
+
+    // Log when fields change (to verify event triggering)
+    document.querySelectorAll('input, textarea, select').forEach(element => {
+      element.addEventListener('input', function() {
+        console.log(`Input event fired on ${this.name || this.id}`);
+      });
+
+      element.addEventListener('change', function() {
+        console.log(`Change event fired on ${this.name || this.id}`);
+      });
+    });
+  </script>
+</body>
+</html>

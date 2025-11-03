@@ -1,0 +1,19 @@
+<svg width="128" height="128" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="128" height="128" rx="20" fill="#4CAF50"/>
+
+  <!-- Letter F -->
+  <text x="50%" y="50%"
+        font-family="Arial, sans-serif"
+        font-size="80"
+        font-weight="bold"
+        fill="white"
+        text-anchor="middle"
+        dominant-baseline="central">
+    F
+  </text>
+
+  <!-- Small sparkle/AI indicator -->
+  <circle cx="95" cy="33" r="8" fill="#FFD700"/>
+  <path d="M 95 25 L 95 41 M 87 33 L 103 33" stroke="#FFF" stroke-width="2"/>
+</svg>
