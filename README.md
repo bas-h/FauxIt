@@ -2,6 +2,8 @@
 
 > **⚠️ Maintenance Notice:** This extension is provided as-is and is **not actively maintained**. You are welcome to fork this repository and make your own improvements. Pull requests are accepted but may not be reviewed promptly. Feel free to adapt this code for your own needs!
 
+> **✨ What's New in v1.1.0:** Auto-populate entire forms with a single click! See [CHANGELOG.md](CHANGELOG.md) for details.
+
 A Chrome browser extension that uses Chrome's built-in AI (Gemini Nano) to generate realistic fake data for form input fields via right-click context menu.
 
 ## Demo
@@ -11,8 +13,10 @@ A Chrome browser extension that uses Chrome's built-in AI (Gemini Nano) to gener
 ## Features
 
 - **AI-Powered Generation**: Uses Chrome's built-in Gemini Nano AI to generate contextually appropriate fake data
+- **Auto-Populate Entire Forms**: Fill all fields in a form with a single click
 - **Context Menu Integration**: Simple right-click interface on any form field
 - **Smart Field Detection**: Automatically detects field types from labels, names, placeholders, and attributes
+- **Live Progress Tracking**: See real-time updates as forms are populated
 - **Wide Field Support**: Handles 15+ field types including:
   - Names (first, last, full)
   - Email addresses
@@ -67,10 +71,20 @@ To check if the AI is ready:
 
 ## Usage
 
+### Populate Individual Fields
+
 1. Navigate to any webpage with a form
 2. Right-click on any input field (text, email, phone, etc.)
 3. Select "Populate with FauxIt" from the context menu
 4. Watch as AI generates and fills in realistic fake data!
+
+### Auto-Populate Entire Form
+
+1. Navigate to any webpage with a form
+2. Right-click anywhere inside the form (on any field or label)
+3. Select "Populate entire form with FauxIt" from the context menu
+4. Watch as all fields are filled automatically with live progress updates!
+5. See a summary notification when complete (e.g., "✓ Form populated! 10 of 12 fields filled")
 
 ### First Run
 
@@ -177,6 +191,7 @@ FauxIt/
 │   ├── icon16.png
 │   ├── icon48.png
 │   └── icon128.png
+├── CHANGELOG.md          # Release notes and version history
 └── README.md            # This file
 ```
 
@@ -210,11 +225,14 @@ Open Chrome DevTools Console (F12) to see detailed logs:
 5. No support for file upload fields or CAPTCHAs
 6. Password fields are intentionally not supported
 
+## Release Notes
+
+See [CHANGELOG.md](CHANGELOG.md) for detailed release notes and version history.
+
 ## Future Enhancements
 
 Potential features for future versions:
 - Options page for customization (data locale, formats)
-- Fill entire form at once
 - Custom data templates
 - Keyboard shortcuts
 - Support for more complex fields

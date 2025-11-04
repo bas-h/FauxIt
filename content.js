@@ -6,6 +6,9 @@
 // Track the last right-clicked element
 let lastContextMenuTarget = null;
 
+// Track the parent form of the last right-clicked element
+let lastContextMenuForm = null;
+
 // AI session reference
 let currentAISession = null;
 
@@ -21,6 +24,9 @@ document.addEventListener('contextmenu', (event) => {
   } else {
     lastContextMenuTarget = null;
   }
+
+  // Find parent form (if any)
+  lastContextMenuForm = target.closest('form');
 }, true);
 
 /**
@@ -638,6 +644,155 @@ function showNotification(message, isError = false) {
 }
 
 /**
+ * Main function to handle entire form population
+ */
+async function handlePopulateForm() {
+  try {
+    // Check if we have a form
+    if (!lastContextMenuForm) {
+      showNotification('No form found. Please right-click inside a form.', true);
+      return;
+    }
+
+    const form = lastContextMenuForm;
+    console.log('FauxIt: Starting form population...');
+
+    // Find all fillable fields in the form
+    const allElements = form.querySelectorAll('input, textarea, select');
+    const fillableFields = Array.from(allElements).filter(element => {
+      // Check if field is editable
+      if (!isEditableField(element)) {
+        return false;
+      }
+
+      // Extract metadata to check field type
+      const metadata = extractFieldMetadata(element);
+      const fieldType = inferFieldType(metadata);
+
+      // Skip password fields for security
+      if (fieldType === 'password') {
+        console.log(`Skipping password field: ${metadata.name || metadata.id}`);
+        return false;
+      }
+
+      return true;
+    });
+
+    if (fillableFields.length === 0) {
+      showNotification('No fillable fields found in this form.', true);
+      return;
+    }
+
+    console.log(`FauxIt: Found ${fillableFields.length} fillable fields`);
+
+    // Check AI availability before starting
+    const aiCheck = await checkAIAvailability();
+
+    if (aiCheck.status === 'no') {
+      showNotification(aiCheck.reason, true);
+      return;
+    }
+
+    if (aiCheck.status === 'downloading') {
+      showNotification('AI model is currently downloading. Please wait and try again.', false);
+      return;
+    }
+
+    if (aiCheck.status === 'after-download') {
+      showNotification('AI model not found. Starting automatic download...', false);
+      const downloadResult = await triggerModelDownload();
+      if (downloadResult.success) {
+        showNotification('Download complete! Please try populating the form again.', false);
+      }
+      return;
+    }
+
+    // Track success/failure
+    let successCount = 0;
+    let skippedCount = 0;
+    const failedFields = [];
+
+    // Show initial progress notification
+    const progressToast = showPersistentNotification(
+      `Populating form: 0 of ${fillableFields.length} fields...`,
+      'info'
+    );
+
+    // Populate fields sequentially
+    for (let i = 0; i < fillableFields.length; i++) {
+      const element = fillableFields[i];
+      const fieldNumber = i + 1;
+
+      try {
+        // Update progress
+        updatePersistentNotification(
+          progressToast,
+          `Populating field ${fieldNumber} of ${fillableFields.length}...`,
+          'info'
+        );
+
+        // Extract metadata
+        const metadata = extractFieldMetadata(element);
+        const fieldType = inferFieldType(metadata);
+        const fieldLabel = metadata.label || metadata.name || metadata.id || `field ${fieldNumber}`;
+
+        console.log(`FauxIt: Populating field ${fieldNumber}/${fillableFields.length}: ${fieldLabel} (${fieldType})`);
+
+        // Generate prompt
+        const prompt = generatePrompt(fieldType, metadata);
+
+        // Generate fake data
+        const fakeData = await generateFakeData(prompt);
+
+        // Populate field
+        populateField(element, fakeData);
+
+        successCount++;
+        console.log(`FauxIt: Successfully populated ${fieldLabel}`);
+
+      } catch (error) {
+        console.error(`FauxIt: Error populating field ${fieldNumber}:`, error);
+        skippedCount++;
+
+        const metadata = extractFieldMetadata(element);
+        const fieldLabel = metadata.label || metadata.name || metadata.id || `field ${fieldNumber}`;
+        failedFields.push({ label: fieldLabel, error: error.message });
+      }
+    }
+
+    // Show final summary
+    const totalProcessed = successCount + skippedCount;
+    let summaryMessage = `✓ Form populated! ${successCount} of ${fillableFields.length} fields filled`;
+
+    if (skippedCount > 0) {
+      summaryMessage += `, ${skippedCount} skipped`;
+    }
+
+    updatePersistentNotification(progressToast, summaryMessage, successCount > 0 ? 'success' : 'error');
+
+    // Remove notification after 4 seconds
+    setTimeout(() => progressToast.remove(), 4000);
+
+    // Log failed fields for debugging
+    if (failedFields.length > 0) {
+      console.log('FauxIt: Failed fields:', failedFields);
+    }
+
+  } catch (error) {
+    console.error('FauxIt form population error:', error);
+    showNotification(`Error: ${error.message}`, true);
+
+    // Send error to background script
+    chrome.runtime.sendMessage({
+      action: 'logError',
+      error: error.message
+    }).catch(() => {
+      // Ignore messaging errors
+    });
+  }
+}
+
+/**
  * Main function to handle field population
  */
 async function handlePopulateField() {
@@ -741,6 +896,9 @@ async function handlePopulateField() {
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'populateField') {
     handlePopulateField();
+    sendResponse({ success: true });
+  } else if (request.action === 'populateForm') {
+    handlePopulateForm();
     sendResponse({ success: true });
   }
   return true;
